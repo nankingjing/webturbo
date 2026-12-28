@@ -1,0 +1,37 @@
+{
+  "_comment": "Per-device and optional per-route lab budgets for WebTurbo. Tighten toward stretch targets as your site matures.",
+  "mobile": {
+    "ttfb_ms": 800,
+    "fcp_ms": 1800,
+    "lcp_ms": 2500,
+    "inp_ms": 200,
+    "cls": 0.10,
+    "tbt_ms": 200,
+    "js_transfer_kb": 200,
+    "css_transfer_kb": 60,
+    "initial_transfer_kb": 800,
+    "requests": 60,
+    "dom_nodes": 2000
+  },
+  "desktop": {
+    "ttfb_ms": 500,
+    "fcp_ms": 1200,
+    "lcp_ms": 1500,
+    "inp_ms": 150,
+    "cls": 0.10,
+    "tbt_ms": 150,
+    "js_transfer_kb": 200,
+    "css_transfer_kb": 60,
+    "initial_transfer_kb": 800,
+    "requests": 60,
+    "dom_nodes": 2500
+  },
+  "routes": {
+    "/dashboard": {
+      "mobile": {
+        "js_transfer_kb": 280,
+        "dom_nodes": 2500
+      }
+    }
+  }
+}

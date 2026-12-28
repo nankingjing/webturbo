@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+.DS_Store
+Thumbs.db
+.leak-blocklist.txt
+perf-before/
+perf-after/
+perf-report/

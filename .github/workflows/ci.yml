@@ -1,0 +1,38 @@
+name: WebTurbo Cross-OS CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run zero-leak hygiene audit
+        run: python -B scripts/leak_audit.py
+
+      - name: Run cross-platform doctor
+        run: python -B scripts/doctor.py
+
+      - name: Run full zero-dependency cross-OS test suite (live Chrome/Edge CDP)
+        run: python -B tests/run_all_tests.py
